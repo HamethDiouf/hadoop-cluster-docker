@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<configuration>
+    <!-- Répertoire du NameNode -->
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///root/hdfs/namenode</value>
+        <description>Stockage des métadonnées et journaux du NameNode</description>
+    </property>
+
+    <!-- Répertoire du DataNode -->
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///root/hdfs/datanode</value>
+        <description>Répertoire de stockage des blocs HDFS</description>
+    </property>
+
+    <!-- Facteur de réplication -->
+    <property>
+        <name>dfs.replication</name>
+        <value>2</value>
+        <description>Nombre de copies de chaque bloc</description>
+    </property>
+
+    <!-- Taille des blocs (optionnel, recommandé pour tests) -->
+    <property>
+        <name>dfs.blocksize</name>
+        <value>134217728</value> <!-- 128 MB -->
+        <description>Taille des blocs HDFS</description>
+    </property>
+
+    <!-- Répertoire temporaire Hadoop -->
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/root/hdfs/tmp</value>
+        <description>Répertoire temporaire pour Hadoop</description>
+    </property>
+
+    <!-- Intervalle de heartbeat des DataNodes -->
+    <property>
+        <name>dfs.heartbeat.interval</name>
+        <value>3</value>
+        <description>Intervalle en secondes entre les heartbeats des DataNodes</description>
+    </property>
+
+    <!-- Intervalle de réplication (en secondes) -->
+    <property>
+        <name>dfs.replication.interval</name>
+        <value>5</value>
+        <description>Fréquence de vérification des blocs répliqués</description>
+    </property>
+
+    <!-- Taille du buffer réseau -->
+    <property>
+        <name>dfs.client-write-packet-size</name>
+        <value>65536</value> <!-- 64 KB -->
+        <description>Taille des paquets envoyés par le client</description>
+    </property>
+
+    <!-- Taille du buffer pour les transferts -->
+    <property>
+        <name>dfs.io.file.buffer.size</name>
+        <value>131072</value> <!-- 128 KB -->
+        <description>Buffer utilisé pour les lectures/écritures HDFS</description>
+    </property>
+
+    <!-- Intervalle de vérification des DataNodes morts -->
+    <property>
+        <name>dfs.namenode.decommission.interval</name>
+        <value>30</value>
+        <description>Intervalle en secondes pour vérifier les DataNodes décommissionnés</description>
+    </property>
+
+    <!-- Timeout pour les heartbeats -->
+    <property>
+        <name>dfs.namenode.heartbeat.recheck-interval</name>
+        <value>60000</value> <!-- 60 secondes -->
+        <description>Intervalle de re-vérification des heartbeats</description>
+    </property>
+
+    <!-- Nombre maximum de DataNodes morts tolérés -->
+    <property>
+        <name>dfs.namenode.max.objects</name>
+        <value>0</value>
+        <description>Nombre maximum d’objets HDFS (0 = illimité)</description>
+    </property>
+</configuration>

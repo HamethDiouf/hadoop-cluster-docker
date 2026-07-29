@@ -1,0 +1,59 @@
+version: '3'
+services:
+  hadoop-master:
+    build: .
+    container_name: hadoop-master
+    ports:
+      - "9870:9870"   # NameNode UI
+      - "8088:8088"   # ResourceManager UI
+      - "19888:19888" # JobHistory UI
+    volumes:
+      - namenode-data:/root/hdfs/namenode
+      - datanode-data:/root/hdfs/datanode
+    networks:
+      - hadoop-net
+    healthcheck:
+      test: ["CMD", "jps"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  hadoop-slave1:
+    build: .
+    container_name: hadoop-slave1
+    volumes:
+      - datanode-data:/root/hdfs/datanode
+    networks:
+      - hadoop-net
+
+  hadoop-slave2:
+    build: .
+    container_name: hadoop-slave2
+    volumes:
+      - datanode-data:/root/hdfs/datanode
+    networks:
+      - hadoop-net
+
+  hadoop-slave3:
+    build: .
+    container_name: hadoop-slave3
+    volumes:
+      - datanode-data:/root/hdfs/datanode
+    networks:
+      - hadoop-net
+
+  hadoop-slave4:
+    build: .
+    container_name: hadoop-slave4
+    volumes:
+      - datanode-data:/root/hdfs/datanode
+    networks:
+      - hadoop-net
+
+networks:
+  hadoop-net:
+    driver: bridge
+
+volumes:
+  namenode-data:
+  datanode-data:
