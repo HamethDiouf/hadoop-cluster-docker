@@ -1,2 +1,5 @@
-./vscode
-/ssh_config
+# Ignore Visual Studio Code settings and SSH configuration files
+.vscode/
+config/ssh_config
+
+.DS_Store/
